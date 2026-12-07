@@ -114,69 +114,56 @@
   justify-content: center;
 }
 .phoneFrame {
-  width: 220px;
-  height: 420px;
-  background: #082828;
-  border-radius: 36px;
-  padding: 12px;
-  box-shadow: 0 40px 80px rgba(31,93,62,0.25), 0 8px 24px rgba(0,0,0,0.12);
-}
-.phoneScreen {
-  background: #f8fffe;
-  border-radius: 26px;
-  height: 100%;
-  padding: 16px 12px;
-  overflow: hidden;
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-}
-.mockHeader {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-}
-.mockAvatar {
-  width: 36px;
-  height: 36px;
-  border-radius: 50%;
-  background: linear-gradient(135deg, var(--primary2), var(--primary));
-  flex-shrink: 0;
-}
-.mockLines { flex: 1; display: flex; flex-direction: column; gap: 6px; }
-.mockLine {
-  height: 8px;
-  background: #E5E7EB;
-  border-radius: 100px;
-}
-.mockCard {
-  background: #fff;
-  border-radius: 14px;
-  overflow: hidden;
-  box-shadow: 0 2px 8px rgba(0,0,0,0.06);
-}
-.mockCardImg {
-  height: 72px;
-  background: linear-gradient(135deg, var(--primary), #2d8a5e);
-}
-.mockCardBody {
+  width: 260px;
+  border-radius: 40px;
   padding: 10px;
+  background: #082828;
+  box-shadow: 0 48px 96px rgba(31,93,62,0.3), 0 12px 32px rgba(0,0,0,0.15);
+  position: relative;
+}
+.phoneFrame::before {
+  content: '';
+  position: absolute;
+  top: 10px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 60px;
+  height: 6px;
+  background: #0a3322;
+  border-radius: 100px;
+  z-index: 2;
+}
+.phoneScreenshot {
+  width: 100%;
+  display: block;
+  border-radius: 32px;
+  object-fit: cover;
+  aspect-ratio: 9/19.5;
+  transition: opacity 0.3s ease;
+}
+.fadeIn  { opacity: 1; }
+.fadeOut { opacity: 0; }
+
+.phoneDots {
   display: flex;
-  flex-direction: column;
+  justify-content: center;
   gap: 6px;
+  margin-top: 12px;
+  margin-bottom: 2px;
 }
-.mockProgress {
-  height: 5px;
-  background: #E5E7EB;
-  border-radius: 100px;
-  overflow: hidden;
-  margin-top: 4px;
+.dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.3);
+  border: none;
+  cursor: pointer;
+  padding: 0;
+  transition: background 0.2s, transform 0.2s;
 }
-.mockProgressBar {
-  height: 100%;
-  width: 45%;
+.dotActive {
   background: var(--primary2);
-  border-radius: 100px;
+  transform: scale(1.3);
 }
 
 /* FEATURES */

@@ -1,4 +1,46 @@
+import { useState, useEffect } from 'react'
 import styles from './App.module.css'
+
+const SCREENSHOTS = [
+  'https://play-lh.googleusercontent.com/0CDpHPsSDb-s52tkcXrpYuUB5xxox3tT4JHq1XgDCnwx3LIbbaQrBijJBmOwb-BHG80Bm_YpZtoGr3pZoQ47pA=w2560-h1440-rw',
+  'https://play-lh.googleusercontent.com/P2pwA26eW77J-JBw8A3QwSiI3PCxteA6nNIVh1GmFh8iemz0X2-phgMwHxPABS_L7XLABXUt_7xttYQeXXKSYQ=w2560-h1440-rw',
+]
+
+function PhoneMockup() {
+  const [current, setCurrent] = useState(0)
+  const [fading, setFading] = useState(false)
+
+  useEffect(() => {
+    const timer = setInterval(() => {
+      setFading(true)
+      setTimeout(() => {
+        setCurrent(c => (c + 1) % SCREENSHOTS.length)
+        setFading(false)
+      }, 300)
+    }, 3000)
+    return () => clearInterval(timer)
+  }, [])
+
+  return (
+    <div className={styles.phoneFrame}>
+      <img
+        src={SCREENSHOTS[current]}
+        alt={`Givano app screenshot ${current + 1}`}
+        className={`${styles.phoneScreenshot} ${fading ? styles.fadeOut : styles.fadeIn}`}
+      />
+      <div className={styles.phoneDots}>
+        {SCREENSHOTS.map((_, i) => (
+          <button
+            key={i}
+            className={`${styles.dot} ${i === current ? styles.dotActive : ''}`}
+            onClick={() => setCurrent(i)}
+            aria-label={`Screenshot ${i + 1}`}
+          />
+        ))}
+      </div>
+    </div>
+  )
+}
 
 const APP_STORE_URL = 'https://apps.apple.com/bo/app/givano/id6816919732?l=en-GB'
 const PLAY_STORE_URL = 'https://play.google.com/store/apps/details?id=com.givano.application'
@@ -77,37 +119,7 @@ export default function App() {
           </div>
         </div>
         <div className={styles.heroVisual}>
-          <div className={styles.phoneFrame}>
-            <div className={styles.phoneScreen}>
-              <div className={styles.mockHeader}>
-                <div className={styles.mockAvatar} />
-                <div className={styles.mockLines}>
-                  <div className={styles.mockLine} style={{ width: '60%' }} />
-                  <div className={styles.mockLine} style={{ width: '40%', opacity: 0.5 }} />
-                </div>
-              </div>
-              <div className={styles.mockCard}>
-                <div className={styles.mockCardImg} />
-                <div className={styles.mockCardBody}>
-                  <div className={styles.mockLine} style={{ width: '80%' }} />
-                  <div className={styles.mockLine} style={{ width: '55%', opacity: 0.5 }} />
-                  <div className={styles.mockProgress}>
-                    <div className={styles.mockProgressBar} />
-                  </div>
-                </div>
-              </div>
-              <div className={styles.mockCard} style={{ marginTop: 12 }}>
-                <div className={styles.mockCardImg} style={{ background: '#10B981' }} />
-                <div className={styles.mockCardBody}>
-                  <div className={styles.mockLine} style={{ width: '70%' }} />
-                  <div className={styles.mockLine} style={{ width: '45%', opacity: 0.5 }} />
-                  <div className={styles.mockProgress}>
-                    <div className={styles.mockProgressBar} style={{ width: '65%' }} />
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
+          <PhoneMockup />
         </div>
       </section>
 
