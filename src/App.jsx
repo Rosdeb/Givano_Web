@@ -7,6 +7,7 @@ const PLAY_STORE_URL = 'https://play.google.com/store/apps/details?id=com.givano
 const SCREENSHOTS = [
   'https://play-lh.googleusercontent.com/0CDpHPsSDb-s52tkcXrpYuUB5xxox3tT4JHq1XgDCnwx3LIbbaQrBijJBmOwb-BHG80Bm_YpZtoGr3pZoQ47pA=w2560-h1440-rw',
   'https://play-lh.googleusercontent.com/P2pwA26eW77J-JBw8A3QwSiI3PCxteA6nNIVh1GmFh8iemz0X2-phgMwHxPABS_L7XLABXUt_7xttYQeXXKSYQ=w2560-h1440-rw',
+  'https://play-lh.googleusercontent.com/eieLcV8bvJJ15Y_d1QGgHoEXTS7o-ptoeg4qiqyTAf81lpmWiJGS4UqDjpnYTW3awPU91bPBajrdQfrIhZxk=w2560-h1440-rw',
 ]
 
 const FEATURES = [
