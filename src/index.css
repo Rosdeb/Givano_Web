@@ -4,20 +4,26 @@
   padding: 0;
 }
 
+/* App colour tokens — exact values from app_colors.dart */
 :root {
-  --primary: #1F5D3E;
-  --primary2: #10B981;
-  --primary-light: #DCFCE7;
-  --bg: #ffffff;
-  --text: #0E0E0E;
-  --text-muted: #636366;
-  --border: #E5E7EB;
-  --radius: 16px;
+  --primary:        #1F5D3E;
+  --primary2:       #10B981;
+  --primary1:       #DCFCE7;
+  --primary-light:  #ECFCFA;
+  --navbar:         #1D1F24;
+  --bg:             #FFFFFF;
+  --bg-subtle:      #F1F1F2;
+  --title:          #082828;
+  --text:           #0E0E0E;
+  --text-muted:     #636366;
+  --text-light:     #757575;
+  --border:         #E5E7EB;
+  --grey-light:     #E2E6E9;
+  --orange:         #EAB308;
+  --radius:         16px;
 }
 
-html {
-  scroll-behavior: smooth;
-}
+html { scroll-behavior: smooth; }
 
 body {
   font-family: 'Inter', sans-serif;
